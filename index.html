@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apunte Git y GitHub</title>
+    <style>
+        nav {
+            display: flex;
+            justify-content: flex-end;
+        }
+        button {
+            margin: 3px;
+            cursor: pointer;
+            border: none;
+            background-color: rgb(14, 14, 15);
+            border-radius: 5px;
+            font-size: 20px;
+            padding: 5px;
+            color: aliceblue;
+        }
+        button:hover {
+            background-color: rgb(132, 128, 128); 
+            color: rgb(29, 84, 132);
+        }
+        body {
+            background-color: rgb(255, 255, 255);
+            color: rgb(16, 17, 17);
+            font-family: sans-serif; /* Un toque extra para mejorar la legibilidad */
+        }
+        img {
+            border-radius: 80px;
+            margin: 3px;
+        }
+        #git, #github {
+            display: none;
+        }
+        #inicio {
+            display: flex;
+            justify-content: center;
+        }
+        table, td, th {
+            border: 1px solid black;
+            padding: 8px;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        table td:first-child {
+            background-color: rgb(114, 114, 114);
+            color: white; /* Corregido para que se lea el texto sobre el fondo gris */
+        }
+    </style>
+</head>
+<body>
+    <header>
+      <nav>
+        <button id="btn_inicio">Inicio</button>
+        <button id="btn_git">Git</button>
+        <button id="btn_github">GitHub</button>
+      </nav>
+    </header>
+        
+    <section id="inicio">
+        <img src="https://img.icons8.com/ios_filled/1200/git.jpg" width="200px">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyYZl4Yf0aGwj8FPEOmjhG1ODkzi6gjbB9lw&s" alt="logo de github" width="200px">
+    </section>
+
+    <section id="git">
+        <h1>Git</h1>
+        <p>Git es un <strong>sistema de control de versiones</strong> distribuido diseñado para rastrear los cambios en el código fuente de un proyecto. Sirve como un "historial" o "máquina del tiempo" que permite a los desarrolladores guardar diferentes versiones de su trabajo, deshacer errores, comparar modificaciones y colaborar en equipo sin sobrescribir el trabajo de los demás.</p>
+        <h2>Entre sus funciones más destacadas se encuentran:</h2>
+        <ul>
+            <li><strong>Control de versiones:</strong> Registra cada cambio realizado en los archivos. Permite volver a un estado anterior del proyecto de forma rápida si algo falla.</li>
+            <li><strong>Trabajo colaborativo:</strong> Múltiples programadores pueden trabajar en un mismo proyecto de forma simultánea.</li>
+            <li><strong>Branches:</strong> Permite crear líneas de desarrollo independientes para probar nuevas funciones sin afectar la versión principal del software.</li>
+            <li><strong>No depende de internet:</strong> Al ser distribuido, cada usuario almacena una copia completa del proyecto y su historial en su propia computadora.</li>
+        </ul> </section>
+
+    <section id="github">
+        <h1>GitHub</h1>
+        <p>GitHub es una plataforma en la nube que funciona como un "Google Drive" para programadores. Aloja proyectos de software y utiliza el sistema de control de versiones Git, permitiendo a los desarrolladores guardar su código, colaborar de forma remota y llevar un registro de cada cambio realizado.</p>
+
+        <h2>Entre sus funciones más destacadas se encuentran:</h2>
+        <ul>
+            <li><strong>Control de versiones:</strong> Permite guardar el historial de un proyecto y volver a cualquier versión anterior si algo sale mal (como una máquina del tiempo).</li>
+            <li><strong>Trabajo en equipo:</strong> Facilita que múltiples personas modifiquen el mismo código al mismo tiempo sin sobrescribir el trabajo de los demás.</li>
+            <li><strong>Respaldo seguro:</strong> Mantiene copias de seguridad de todo el código en la nube.</li>
+            <li><strong>Portafolio profesional:</strong> Funciona como una red social para desarrolladores. Los programadores comparten su trabajo público y las empresas lo revisan como parte de sus procesos de contratación.</li>  
+        </ul>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Comandos</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>git init</td>
+                    <td>Sirve para inicializar el repositorio Git, creando una carpeta oculta llamada .git.</td>
+                </tr>
+                <tr>
+                    <td>git config user.name</td>
+                    <td>Es para visualizar o configurar el nombre del usuario actual.</td>
+                </tr>
+                 <tr>
+                    <td>git add .</td>
+                     <td> sirve para pasar los archivos a sonas de preparacion o seleccionarlos. El punto nos permite seleccionar todos los archivos. </td> 
+                </tr>
+
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+        /* Capturar los botones */
+        const botoninicio = document.getElementById("btn_inicio");
+        const botongit = document.getElementById("btn_git");
+        const botongithub = document.getElementById("btn_github");
+
+        /* Capturar las secciones */
+        const seccioninicio = document.getElementById("inicio");
+        const secciongit = document.getElementById("git");
+        const secciongithub = document.getElementById("github");
+
+        /* Escuchar los eventos de los botones */
+        botoninicio.addEventListener("click", function(){
+            seccioninicio.style.display = "flex";
+            secciongit.style.display = "none";
+            secciongithub.style.display = "none";
+        });
+
+        botongit.addEventListener("click", function(){
+            seccioninicio.style.display = "none";
+            secciongit.style.display = "block";
+            secciongithub.style.display = "none";
+        });
+
+        botongithub.addEventListener("click", function(){
+            seccioninicio.style.display = "none";
+            secciongit.style.display = "none";
+            secciongithub.style.display = "block";
+        }); 
+    </script>
+</body>
+</html>
